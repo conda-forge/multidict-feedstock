@@ -13,7 +13,11 @@ source:
     - patches/0001-Do-not-build-with-Werror.patch
 
 build:
-  number: 1
+  number: 2
+  force_use_keys:
+    - python
+    - use_noarch
+    - is_freethreading
   noarch: python  # [use_noarch]
   track_features:
     - multidict_no_compile  # [use_noarch]
@@ -35,9 +39,9 @@ requirements:
     - pip
     - setuptools >=40
   run:
+    - typing-extensions >=4.1.0  # [use_noarch]
     - python >={{ python_min }}  # [use_noarch]
     - python                     # [not use_noarch]
-    - typing-extensions >=4.1.0  # [py<311 or use_noarch]
 
 test:
   source_files:
@@ -46,7 +50,8 @@ test:
     - benchmarks
   requires:
     - pytest
-    - pytest-codspeed
+    # for BenchmarkFixture.pedantic
+    - pytest-codspeed >=4.0
     - objgraph
     - coverage
     - pip

@@ -13,7 +13,7 @@ source:
     - patches/0001-Do-not-build-with-Werror.patch
 
 build:
-  number: 0
+  number: 1
   force_use_keys:
     - python
     - use_noarch

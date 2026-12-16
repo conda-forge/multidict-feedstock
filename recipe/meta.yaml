@@ -51,7 +51,7 @@ test:
   requires:
     - pytest
     # for BenchmarkFixture.pedantic
-    - pytest-codspeed >=4.0
+    - pytest-codspeed >=4.0  # [not riscv64]
     - objgraph
     - coverage
     - pip
@@ -61,7 +61,9 @@ test:
     # The release notes converter test needs the `tools/` directory which is
     # not shipped in the test source files; skip it here.
     - py.test tests --no-c-extensions --ignore=tests/test_release_notes_md.py  # [use_noarch]
-    - py.test tests --c-extensions --ignore=tests/test_release_notes_md.py     # [not use_noarch]
+    - py.test tests --c-extensions --ignore=tests/test_release_notes_md.py     # [not use_noarch and not riscv64]
+    # pytest-codspeed is not available on riscv64, skip the benchmarks that import it.
+    - py.test tests --c-extensions --ignore=tests/test_release_notes_md.py --ignore-glob="tests/test_*_benchmarks.py"  # [not use_noarch and riscv64]
     - pip check
 
 about:
